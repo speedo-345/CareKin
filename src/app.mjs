@@ -294,7 +294,7 @@ export async function start(root, {clock = () => new Date(), draw = render, pack
       say()
       try {
         if (typeof globalThis.Notification === 'function' && globalThis.Notification.permission === 'granted') {
-          new globalThis.Notification(`Familiar Play · ${taskClaim.task.title}`, {body: taskClaim.task.prompt})
+          new globalThis.Notification(`CareKin · ${taskClaim.task.title}`, {body: taskClaim.task.prompt})
         }
       } catch {}
       paint()
@@ -701,7 +701,7 @@ export async function start(root, {clock = () => new Date(), draw = render, pack
 
 const root = globalThis.document?.querySelector('main#app')
 if (root) {
-  start(root).catch(() => { root.textContent = 'Familiar Play could not open local storage or load the activity. Allow site storage and reload on localhost or HTTPS.' })
+  start(root).catch(() => { root.textContent = 'CareKin could not open local storage or load the activity. Allow site storage and reload on localhost or HTTPS.' })
   if ('serviceWorker' in navigator) navigator.serviceWorker.register(new URL('../sw.mjs', import.meta.url), {type:'module'}).catch(() => {
     document.getElementById('offline-status')?.replaceChildren('Offline setup is unavailable.')
   })

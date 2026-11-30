@@ -1,6 +1,6 @@
 {
-  "name": "Familiar Play",
-  "short_name": "Familiar Play",
+  "name": "CareKin",
+  "short_name": "CareKin",
   "description": "Voice-first, dementia-friendly daily activity and family connection companion.",
   "start_url": "./",
   "scope": "./",

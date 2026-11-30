@@ -212,7 +212,7 @@ const PRESETS = {
           contactName: 'Meera Sharma',
           contactPhone: '+91 98000 11223',
           hasCountryCode: true,
-          messageText: 'SOS help request from Asha (via Familiar Play). Please call or check in as soon as possible.',
+          messageText: 'SOS help request from Asha (via CareKin). Please call or check in as soon as possible.',
           telHref: 'tel:+919800011223',
           smsHref: 'sms:+919800011223?body=SOS%20help%20request',
           whatsappHref: 'https://wa.me/919800011223?text=SOS%20help%20request'
@@ -494,7 +494,7 @@ const PRESETS = {
           contactName: 'Meera Sharma',
           contactPhone: '+91 98000 11223',
           hasCountryCode: true,
-          messageText: 'SOS help request from Asha (via Familiar Play). Please call or check in as soon as possible.',
+          messageText: 'SOS help request from Asha (via CareKin). Please call or check in as soon as possible.',
           telHref: 'tel:+919800011223',
           smsHref: 'sms:+919800011223?body=SOS%20help%20request',
           whatsappHref: 'https://wa.me/919800011223?text=SOS%20help%20request'
@@ -551,7 +551,7 @@ function appendLog(action) {
   logLines.unshift(line);
   if (logLines.length > 30) logLines.pop();
   logNode.textContent = logLines.join('\n');
-  console.log('Familiar Play dispatch:', action);
+  console.log('CareKin dispatch:', action);
 }
 
 function handleMockDispatch(action) {

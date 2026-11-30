@@ -993,7 +993,7 @@ export function buildPlayerScreen(view, strings, dispatch) {
       const samples = Array.isArray(view.data.samples) ? view.data.samples : [];
       return [
         createTopBar({
-          brandText: 'Familiar Play',
+          brandText: 'CareKin',
           actions: [
             vBtn('Caregiver setup', 'OPEN_SETUP', null, { focusId: 'action:OPEN_SETUP', variant: 'subtle' }),
             vBtn('Elder home', 'HOME', null, { focusId: 'action:HOME', variant: 'subtle' })

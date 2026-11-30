@@ -3,7 +3,7 @@
  * controller-supplied view.data.strings for localized rendering.
  */
 export const DEFAULT_STRINGS = {
-  appName: 'Familiar Play',
+  appName: 'CareKin',
   home: {
     greeting: 'Hello! Ready to play?',
     subtitle: 'Take your time — pick an activity and press Play whenever you are ready.',
@@ -143,7 +143,7 @@ export const DEFAULT_STRINGS = {
     deleteProfileLabel: 'Delete profile',
     voicePreferenceLabel: 'Play recorded family voice',
     cloudConsentLabel: 'Allow sending speech to transcription service',
-    cloudConsentHelp: 'Your browser may send microphone audio to its speech provider. Familiar Play does not save player speech or transcripts.',
+    cloudConsentHelp: 'Your browser may send microphone audio to its speech provider. CareKin does not save player speech or transcripts.',
     scheduleHeading: 'Daily invitation',
     scheduleHelp: 'When the app is open on this device, offer a gentle daily invitation at this time.',
     scheduleEnableLabel: 'Send a daily invitation',
@@ -172,7 +172,7 @@ export const DEFAULT_STRINGS = {
     },
     onboarding: {
       heading: 'Player profile & accommodations',
-      help: 'Personalize how Familiar Play looks, sounds, and offers help.',
+      help: 'Personalize how CareKin looks, sounds, and offers help.',
       readAloudLabel: 'Read guidance aloud',
       stopAloudLabel: 'Stop reading',
       guidanceText:
@@ -186,7 +186,7 @@ export const DEFAULT_STRINGS = {
       startingLevelLabel: 'Starting activity level',
       sosNameLabel: 'Caregiver SOS contact name',
       sosPhoneLabel: 'Caregiver SOS phone number',
-      sosNote: 'Saved for caregiver reference only. Familiar Play does not monitor emergencies or place calls.',
+      sosNote: 'Saved for caregiver reference only. CareKin does not monitor emergencies or place calls.',
       saveLabel: 'Save profile',
       savedNotice: 'Player profile saved.',
       previewSavedNotice: 'Profile updated in local preview (controller binding pending).'

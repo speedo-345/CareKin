@@ -418,7 +418,7 @@ function renderPortal() {
   const dbText = db?.connected ? 'MongoDB Atlas connected' : 'Local dev store';
   root.replaceChildren(
     createTopBar({
-      brandText: `Familiar Play · Doctor Portal (${dbText})`,
+      brandText: `CareKin · Doctor Portal (${dbText})`,
       actions: [el('a', { href: '/', className: 'fp-btn fp-btn--subtle' }, 'Back to App')]
     }),
     state.error ? el('div', { className: 'fp-error-banner', role: 'alert' }, state.error) : null,

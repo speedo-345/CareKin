@@ -34,7 +34,7 @@ export function normalizeSosPhone(raw) {
 
 export function buildSosMessage(profile, routineTitle) {
   const name = profile?.preferredName?.trim();
-  const who = name ? `${name} (via Familiar Play)` : 'Familiar Play user';
+  const who = name ? `${name} (via CareKin)` : 'CareKin user';
   const activityNote = routineTitle ? ` Current activity: ${routineTitle}.` : '';
   return `SOS help request from ${who}. Please call or check in as soon as possible.${activityNote}`;
 }

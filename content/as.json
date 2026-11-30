@@ -8,7 +8,7 @@
     "note": "DRAFT — not reviewed. All Assamese strings in this file are machine-translated placeholders. A fluent Assamese reviewer must (1) check every string for naturalness and correctness, (2) confirm aliases are plausible spoken phrases, (3) play the round on the target device, and (4) consent to be credited before this pack may be enabled in the demo selector. Recorded-voice clips require a separate consenting speaker. Live speech recognition requires separate on-device validation. This file must remain absent from the demo locale selector until 'reviewed.text' is set to true by a named reviewer."
   },
   "strings": {
-    "appName": "Familiar Play",
+    "appName": "CareKin",
     "home": {
       "greeting": "নমস্কাৰ! খেলিবলৈ ৰাজি?",
       "playLabel": "খেলক",

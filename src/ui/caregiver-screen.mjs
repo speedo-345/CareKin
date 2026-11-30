@@ -1881,7 +1881,7 @@ export function mountCaregiverScreen(shell, rootState, view, strings, dispatch) 
           el('strong', {}, 'Wake-phrase listening'),
           el('span', { className: 'fp-speaker-pill' }, 'Off (Manual start only)')
         ),
-        el('p', { className: 'fp-help-text' }, 'For privacy (SRS F12), Familiar Play only listens after tapping Speak answer or pressing Alt + Shift + Space in a text field. Always-on background wake-phrase listening is off in this local demo.')
+        el('p', { className: 'fp-help-text' }, 'For privacy (SRS F12), CareKin only listens after tapping Speak answer or pressing Alt + Shift + Space in a text field. Always-on background wake-phrase listening is off in this local demo.')
       )
     ),
     whosThisSection

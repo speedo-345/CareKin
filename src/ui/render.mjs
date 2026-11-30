@@ -44,7 +44,7 @@ function findFocusTargetById(shell, previousFocusId) {
 }
 
 /**
- * Renders the current Familiar Play view into `root` and wires interactions to `dispatch`.
+ * Renders the current CareKin view into `root` and wires interactions to `dispatch`.
  * Preserves caregiver draft edits and focus during status rerenders, and moves focus
  * to the new prompt on screen/round navigation while keeping focus stable on repeat.
  */
