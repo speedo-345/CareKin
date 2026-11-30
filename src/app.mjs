@@ -81,10 +81,15 @@ export async function start(root, {clock = () => new Date(), draw = render, pack
   const panel = root.ownerDocument?.getElementById('voice-assistant')
   const field = id => panel.querySelector('#' + id)
   let enabled = false, awake = false, dictating = false, pending, transcript = '', response = ''
+  let onlineForSession = false, retryDictation = false
   const assistant = foregroundListener({
     options: () => ({ready: !disposed && !working && !document.hidden && ['idle','unavailable'].includes(model.audioState),
-      locale: speechLocale(model.locale), cloudConsent: model.snapshot.settings.cloudConsent}),
-    issue: message => stopAssistant(message),
+      locale: speechLocale(model.locale), cloudConsent: onlineForSession || model.snapshot.settings.cloudConsent}),
+    issue(message, canUseOnline) {
+      retryDictation = dictating
+      stopAssistant(message)
+      field('assistant-online-option').hidden = !canUseOnline
+    },
     heard(words, confidence) {
       if (!enabled || !words) return
       let command = words
@@ -135,11 +140,12 @@ export async function start(root, {clock = () => new Date(), draw = render, pack
     paint()
   }
   function stopAssistant(message) {
-    enabled = awake = dictating = false
+    enabled = awake = dictating = onlineForSession = false
     pending = null
     assistant.stop()
     audio.cancel()
     if (!panel) return
+    field('assistant-online-option').hidden = true
     field('assistant-stop').disabled = true
     field('assistant-start').disabled = false
     field('assistant-dictate').disabled = false
@@ -152,7 +158,9 @@ export async function start(root, {clock = () => new Date(), draw = render, pack
       wake.value = wake.value.trim() || 'Hey App'
       try { localStorage.setItem('fp-wake', wake.value) } catch {}
     }
-    const enable = dictate => {
+    const enable = (dictate, useOnline = false) => {
+      onlineForSession = useOnline
+      field('assistant-online-option').hidden = true
       audio.cancel()
       audio.unlock()
       enabled = true
@@ -165,6 +173,7 @@ export async function start(root, {clock = () => new Date(), draw = render, pack
     }
     field('assistant-start').onclick = () => enable(false)
     field('assistant-dictate').onclick = () => enable(true)
+    field('assistant-online').onclick = () => enable(retryDictation, true)
     field('assistant-stop').onclick = () => stopAssistant('Assistant stopped.')
     field('assistant-repeat').onclick = () => reply(response)
   }

@@ -14,7 +14,7 @@ export function foregroundListener({host = globalThis, options, heard, issue}) {
     }
   }
   function stop() { enabled = false; pause() }
-  function fail(message) { stop(); issue(message) }
+  function fail(message, canUseOnline = false) { stop(); issue(message, canUseOnline) }
   function resume() {
     const {ready, locale, cloudConsent} = options()
     if (!enabled || !ready || current || retry) return
@@ -22,7 +22,7 @@ export function foregroundListener({host = globalThis, options, heard, issue}) {
       const Recognition = host.SpeechRecognition || host.webkitSpeechRecognition
       if (!Recognition) return fail('Speech input is unavailable in this browser.')
       const rec = current = new Recognition()
-      if (!cloudConsent && !('processLocally' in rec)) return fail('Local recognition is unavailable. Check online speech consent in setup.')
+      if (!cloudConsent && !('processLocally' in rec)) return fail('On-device speech is unavailable here. Online speech sends your audio to the browser’s speech service.', true)
       if ('processLocally' in rec) rec.processLocally = !cloudConsent
       rec.lang = locale
       rec.continuous = rec.interimResults = true
@@ -38,6 +38,9 @@ export function foregroundListener({host = globalThis, options, heard, issue}) {
       }
       rec.onerror = event => {
         if (current !== rec || event.error === 'no-speech') return
+        if (!cloudConsent && ['language-not-supported', 'service-not-allowed'].includes(event.error)) {
+          return fail('On-device speech is unavailable for this language. Online speech sends your audio to the browser’s speech service.', true)
+        }
         fail('Speech input stopped (' + event.error + '). Check microphone access or connection and try again.')
       }
       rec.onend = () => {
