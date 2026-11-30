@@ -7,7 +7,9 @@ services:
     container_name: familiar-play
     restart: unless-stopped
     environment:
-      MONGODB_URI: ${MONGODB_URI:?Set MONGODB_URI for production}
+      NODE_ENV: ${NODE_ENV:-development}
+      DEV_AUTH_BYPASS: "false"
+      MONGODB_URI: ${MONGODB_URI:-}
       MONGODB_DB_NAME: ${MONGODB_DB_NAME:-familiar_play}
       HOST: "0.0.0.0"
       PORT: "8000"

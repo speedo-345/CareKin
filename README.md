@@ -26,3 +26,7 @@ npm run serve     # serve the app at http://localhost:8000
 
 Serve from localhost or HTTPS only; browsers require a secure context for the
 microphone. See `tests/RELEASE.md` for the demo runbook and current evidence status.
+
+## Start with Docker Compose
+
+Run `docker compose up --build` and open [CareKin](http://localhost:8000). The local demo starts without an environment file or API keys and uses a local development data store. The hosted Render deployment uses its separate production MongoDB configuration.
