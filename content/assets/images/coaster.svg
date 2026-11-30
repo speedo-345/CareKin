@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="Coaster">
+  <circle cx="60" cy="60" r="46" fill="#b98a5a" stroke="#8a6238" stroke-width="4"/>
+  <circle cx="60" cy="60" r="34" fill="#c99b6a" stroke="#8a6238" stroke-width="2"/>
+  <circle cx="60" cy="60" r="12" fill="#b98a5a" opacity="0.6"/>
+</svg>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f1f4e8" />
+  <meta name="description" content="Gentle, familiar games that bring families and caregivers together — one happy moment at a time." />
+  <title>Familiar Play — Moments together</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="stylesheet" href="./src/ui/styles.css" />
+</head>
+<body>
+  <a class="fp-skip-link" href="#app">Skip to main content</a>
+  <p id="offline-status" class="fp-sr-only" aria-live="polite"></p>
+  <main id="app" tabindex="-1"></main>
+  <section id="voice-assistant" aria-label="Voice assistant">
+    <label>Wake phrase <input id="wake-phrase" value="Hey App" maxlength="60"></label>
+    <button id="assistant-start" type="button">Enable voice assistant</button>
+    <button id="assistant-dictate" type="button">Start dictation</button>
+    <button id="assistant-stop" type="button" disabled>Stop assistant</button>
+    <button id="assistant-repeat" type="button" disabled>Repeat response</button>
+    <span id="assistant-mic"></span>
+    <p id="assistant-status" role="status"></p>
+    <p id="assistant-transcript"></p>
+  </section>
+  <noscript>
+    <div class="fp-noscript">
+      <p>Familiar Play needs JavaScript enabled to run on this device.</p>
+    </div>
+  </noscript>
+  <script type="module" src="./src/app.mjs"></script>
+</body>
+</html>

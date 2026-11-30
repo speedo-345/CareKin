@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120">
+  <title>Woven garden basket</title>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M44 62c2-54 70-54 72 0" stroke="#744c2d" stroke-width="10"/>
+    <path d="m19 56 13 45q3 8 12 8h72q10 0 13-9l12-44z" fill="#e2ac62" stroke="#744c2d" stroke-width="5"/>
+    <path d="m44 65 8 36m13-36 3 36m26-36-3 36m24-36-7 36M29 75h102M34 90h92" stroke="#aa723e" stroke-width="4"/>
+    <path d="M20 55h120" stroke="#86552f" stroke-width="11"/>
+  </g>
+</svg>

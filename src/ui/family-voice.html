@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Family voices · Familiar Play</title><link rel="stylesheet" href="./styles.css"></head>
+<body><main class="voice-studio">
+<header class="studio-nav"><strong>Familiar Play</strong><a href="/">Back to player</a></header>
+<section class="studio-intro"><div><h1>Family voices</h1><p>Choose whose voice reads the game prompts.</p></div><img src="/content/assets/images/watering-can.svg" alt=""></section>
+<div class="studio-layout"><section class="studio-panel"><h2>Record a family member</h2>
+<label class="fp-field">Speaker name<input class="fp-input" id="name" maxlength="80" placeholder="e.g. Meera"></label>
+<details><summary>Read from a passage</summary><label class="fp-field">Reading passage<textarea class="fp-input" rows="5" placeholder="Paste the passage you want to read here."></textarea></label></details>
+<p>Read aloud for at least three seconds. You can record a full passage. The first 30 seconds become your voice reference.</p>
+<label class="fp-check-row"><input type="checkbox" id="consent"> I agree to store my voice on this device and use it to generate game prompts.</label>
+<div class="studio-actions"><button class="fp-btn fp-btn--primary" id="record">Start recording</button><button class="fp-btn" id="stop" disabled>Stop recording</button></div>
+<label class="fp-field">Or choose an audio file<input type="file" accept="audio/*" id="file"></label>
+<audio id="preview" controls aria-label="Voice preview"></audio>
+<button class="fp-btn fp-btn--primary" id="save" disabled>Save and use voice</button></section>
+<section class="studio-panel studio-library"><h2>Your voice library</h2><label class="fp-field">Game voice<select class="fp-input" id="voices"><option>Device voice</option></select></label>
+<button class="fp-btn fp-btn--primary" id="test" disabled>Hear a generated greeting</button><audio id="greeting" controls aria-label="Generated greeting"></audio>
+<button class="fp-btn fp-btn--subtle" id="remove" disabled>Delete selected voice</button>
+<p role="status" aria-live="polite" id="status"></p></section></div></main><script type="module" src="./family-voice.mjs"></script></body></html>

@@ -1,0 +1,4 @@
+{$DOMAIN:localhost} {
+	encode gzip zstd
+	reverse_proxy familiar-play:8000
+}

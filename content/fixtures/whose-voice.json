@@ -1,0 +1,43 @@
+{
+  "game": "whose-voice",
+  "locale": "en",
+  "note": "Fictional demo fixtures for the Whose Voice? game. No real people. Each speaker profile supplies a display name, a spoken-name alias the recognizer can match, and 2-4 short original recording scripts a consenting team member records. Scripts are 6-12 words, spoken slowly, warm and adult. Codex consumes speakerLabel + scripts[] when creating clips via RECORD; names must stay distinct after normalization.",
+  "speakers": [
+    {
+      "id": "speaker-meera",
+      "speakerLabel": "Meera",
+      "aliases": ["meera", "meera didi", "didi"],
+      "relation": "Granddaughter",
+      "scripts": [
+        "Hello! Would you like to play our little game today?",
+        "Take your time. I am right here with you.",
+        "That is a lovely try. Shall we hear the answer together?",
+        "Well done! Come back and play with me tomorrow."
+      ]
+    },
+    {
+      "id": "speaker-ravi",
+      "speakerLabel": "Ravi",
+      "aliases": ["ravi", "ravi bhaiya", "bhaiya"],
+      "relation": "Grandson",
+      "scripts": [
+        "Good morning! Ready for a short game?",
+        "You are doing fine. No hurry at all.",
+        "Shall I give you a small hint?",
+        "Very good! Rest now, and play again later."
+      ]
+    },
+    {
+      "id": "speaker-aarti",
+      "speakerLabel": "Aarti",
+      "aliases": ["aarti", "aarti aunty", "aunty"],
+      "relation": "Neighbour and friend",
+      "scripts": [
+        "Hello friend! A small game for us today?",
+        "Listen once more if you like. I will wait.",
+        "That is it! You knew the answer.",
+        "Enjoy your day. We will play another time."
+      ]
+    }
+  ]
+}

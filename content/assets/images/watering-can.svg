@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="Watering can">
+  <rect x="35" y="55" width="50" height="45" rx="6" fill="#4a90a4"/>
+  <rect x="31" y="48" width="58" height="10" rx="4" fill="#3a7484"/>
+  <rect x="85" y="58" width="30" height="8" rx="4" fill="#4a90a4" transform="rotate(-20 85 58)"/>
+  <rect x="108" y="50" width="10" height="8" rx="3" fill="#4a90a4" transform="rotate(-20 108 50)"/>
+  <rect x="42" y="30" width="16" height="6" rx="3" fill="#3a7484" transform="rotate(35 50 33)"/>
+  <rect x="46" y="38" width="6" height="14" rx="2" fill="#3a7484" transform="rotate(35 49 45)"/>
+  <rect x="62" y="22" width="6" height="30" rx="3" fill="#5fa6b8"/>
+  <circle cx="65" cy="20" r="6" fill="#4a90a4"/>
+</svg>

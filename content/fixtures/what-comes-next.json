@@ -1,0 +1,83 @@
+{
+  "game": "what-comes-next",
+  "locale": "en",
+  "note": "Fictional demo fixtures for the What Comes Next? game. Each sequence is a familiar everyday activity broken into 2-3 ordered steps. Every round has two choices, a target, one specific hint, accepted spoken phrases, and reuses an existing asset from content/assets/images. Codex can seed these as routines via the existing validateRoutine schema.",
+  "sequences": [
+    {
+      "id": "routine-morning-tea-en",
+      "title": "Morning tea",
+      "locale": "en",
+      "invitation": "Shall we make a nice cup of tea?",
+      "rounds": [
+        {
+          "id": "round-tea-boil-en",
+          "prompt": "You take the kettle to the tap. What comes first?",
+          "choices": [
+            {"id": "choice-fill-kettle", "label": "Fill the kettle with water", "aliases": ["fill the kettle", "water in the kettle", "fill it"], "image": "assets/images/glass.svg"},
+            {"id": "choice-warm-pot", "label": "Warm the teapot", "aliases": ["warm the pot", "teapot"], "image": "assets/images/plate.svg"}
+          ],
+          "targetId": "choice-fill-kettle",
+          "hint": "The kettle needs water before anything can get hot."
+        },
+        {
+          "id": "round-tea-pour-en",
+          "prompt": "The water is hot and the tea has brewed. What comes next?",
+          "choices": [
+            {"id": "choice-pour-cup", "label": "Pour into the cup", "aliases": ["pour the tea", "pour", "into the cup"], "image": "assets/images/glass.svg"},
+            {"id": "choice-set-table", "label": "Set the table for later", "aliases": ["set the table", "table"], "image": "assets/images/plate.svg"}
+          ],
+          "targetId": "choice-pour-cup",
+          "hint": "The tea is ready in the pot — bring it to the cup."
+        },
+        {
+          "id": "round-tea-sit-en",
+          "prompt": "Your cup of tea is ready. What comes next?",
+          "choices": [
+            {"id": "choice-sit-sip", "label": "Sit down and enjoy it", "aliases": ["sit down", "enjoy", "sit and sip", "drink the tea"], "image": "assets/images/napkin.svg"},
+            {"id": "choice-water-plant", "label": "Water the balcony plant", "aliases": ["water the plant", "plant"], "image": "assets/images/watering-can.svg"}
+          ],
+          "targetId": "choice-sit-sip",
+          "hint": "A warm cup asks for a quiet moment first."
+        }
+      ]
+    },
+    {
+      "id": "routine-garden-morning-en",
+      "title": "A morning in the garden",
+      "locale": "en",
+      "invitation": "Shall we get the garden ready for the day?",
+      "rounds": [
+        {
+          "id": "round-garden-gloves-en",
+          "prompt": "You step out to the balcony garden. What comes first?",
+          "choices": [
+            {"id": "choice-put-gloves", "label": "Put on your garden gloves", "aliases": ["gloves", "put on gloves", "garden gloves"], "image": "assets/images/garden-gloves.svg"},
+            {"id": "choice-hang-hat", "label": "Hang up your sun hat", "aliases": ["hat", "sun hat", "hang the hat"], "image": "assets/images/sun-hat.svg"}
+          ],
+          "targetId": "choice-put-gloves",
+          "hint": "Your hands touch the soil first — cover them."
+        },
+        {
+          "id": "round-garden-water-en",
+          "prompt": "The soil looks dry. What comes next?",
+          "choices": [
+            {"id": "choice-water-can", "label": "Water the plants", "aliases": ["water", "watering can", "the little watering can"], "image": "assets/images/watering-can.svg"},
+            {"id": "choice-pick-flower", "label": "Pick the flowers", "aliases": ["pick", "flowers", "basket"], "image": "assets/images/basket.svg"}
+          ],
+          "targetId": "choice-water-can",
+          "hint": "Dry soil is thirsty — use the one with the spout."
+        },
+        {
+          "id": "round-garden-tools-en",
+          "prompt": "You are done for now. What comes last?",
+          "choices": [
+            {"id": "choice-clean-tools", "label": "Clean and put away the tools", "aliases": ["clean the tools", "put away", "trowel"], "image": "assets/images/trowel.svg"},
+            {"id": "choice-buy-plants", "label": "Buy new plants", "aliases": ["buy", "new plants", "shopping"], "image": "assets/images/spray-bottle.svg"}
+          ],
+          "targetId": "choice-clean-tools",
+          "hint": "Everything has a home — the tools go back to theirs."
+        }
+      ]
+    }
+  ]
+}

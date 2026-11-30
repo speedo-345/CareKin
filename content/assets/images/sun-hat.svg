@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="Sun hat">
+  <ellipse cx="60" cy="70" rx="48" ry="16" fill="#e8c88a" stroke="#c9a05a" stroke-width="3"/>
+  <path d="M30 70 c0-30 8-42 30-42 s30 12 30 42 z" fill="#f0d4a0"/>
+  <rect x="30" y="64" width="60" height="8" fill="#7aa06a"/>
+  <rect x="28" y="62" width="64" height="12" rx="4" fill="#5a8a4a" opacity="0.85"/>
+</svg>

@@ -1,0 +1,226 @@
+{
+  "locale": "as",
+  "reviewed": {
+    "text": false,
+    "recordedVoice": false,
+    "liveRecognition": false,
+    "reviewer": null,
+    "note": "DRAFT — not reviewed. All Assamese strings in this file are machine-translated placeholders. A fluent Assamese reviewer must (1) check every string for naturalness and correctness, (2) confirm aliases are plausible spoken phrases, (3) play the round on the target device, and (4) consent to be credited before this pack may be enabled in the demo selector. Recorded-voice clips require a separate consenting speaker. Live speech recognition requires separate on-device validation. This file must remain absent from the demo locale selector until 'reviewed.text' is set to true by a named reviewer."
+  },
+  "strings": {
+    "appName": "Familiar Play",
+    "home": {
+      "greeting": "নমস্কাৰ! খেলিবলৈ ৰাজি?",
+      "playLabel": "খেলক",
+      "laterLabel": "পিছত"
+    },
+    "round": {
+      "choosePromptPrefix": "কোনটো ব্যৱহাৰ কৰিব",
+      "hintLabel": "সংকেত",
+      "repeatLabel": "আকৌ কওক",
+      "showLabel": "দেখুৱাওক",
+      "skipLabel": "এৰক",
+      "pauseLabel": "বিৰতি",
+      "finishLabel": "শেষ কৰক",
+      "resumeLabel": "চলক",
+      "clarifyPrompt": "মই ঠিক বুজিব পৰা নাই। কোনটো বাছিব?",
+      "revealPrompt": "এইয়া হৈছে সঠিক উত্তৰ।",
+      "afterRevealPrompt": "আগবাঢ়িব নে শেষ কৰিব?",
+      "continueLabel": "আগবাঢ়ক",
+      "finishAfterRevealLabel": "শেষ কৰক"
+    },
+    "assistance": {
+      "offerHintsPrompt": "পৰৱৰ্তী সময়ত সংকেতেৰে আৰম্ভ কৰিবনে?",
+      "acceptHintsLabel": "হয়, সংকেতেৰে আৰম্ভ কৰক",
+      "declineHintsLabel": "নালাগে"
+    },
+    "summary": {
+      "heading": "শাবাচ!",
+      "roundsAttempted": "খেলা ৰাউণ্ড",
+      "hintsRequested": "সংকেত ব্যৱহাৰ",
+      "outcome": {
+        "finished": "সম্পূৰ্ণ",
+        "stopped": "মাজতে বন্ধ"
+      },
+      "playAgainLabel": "আকৌ খেলক",
+      "doneLabel": "হৈ গ'ল"
+    },
+    "invitation": {
+      "missedMessage": "আপোনাৰ বাবে এটা আমন্ত্ৰণ আছে।",
+      "playNowLabel": "এতিয়াই খেলক",
+      "laterLabel": "পিছত",
+      "dismissLabel": "আজি নহয়"
+    },
+    "audio": {
+      "listeningLabel": "শুনি আছে…",
+      "speakingLabel": "অডিঅ' চলি আছে…",
+      "pausedLabel": "বিৰতি দিয়া হৈছে",
+      "unavailableLabel": "অডিঅ' উপলব্ধ নহয়",
+      "finishSpeakingLabel": "কোৱা শেষ কৰক",
+      "deviceVoiceNote": "ডিভাইচৰ কণ্ঠস্বৰ ব্যৱহাৰ হৈছে"
+    },
+    "caregiver": {
+      "setupHeading": "কাৰ্যকলাপ নিৰ্ধাৰণ",
+      "saveLabel": "সংৰক্ষণ কৰক",
+      "cancelLabel": "বাতিল কৰক",
+      "previewLabel": "পূৰ্বদৰ্শন",
+      "recordLabel": "ৰেকৰ্ড কৰক",
+      "stopRecordLabel": "বন্ধ কৰক",
+      "previewClipLabel": "ক্লিপ চাওক",
+      "replaceClipLabel": "সলাওক",
+      "deleteProfileLabel": "প্ৰ'ফাইল মচক",
+      "consentPrompt": "এই ডিভাইচত এই ব্যক্তিৰ কণ্ঠস্বৰ ৰেকৰ্ড আৰু সংৰক্ষণ কৰাৰ অনুমতি আছে।",
+      "scheduleHeading": "দৈনিক আমন্ত্ৰণ",
+      "scheduleEnableLabel": "দৈনিক আমন্ত্ৰণ পঠাওক",
+      "clearDataLabel": "সকলো ব্যক্তিগত বিষয়বস্তু মচক",
+      "clearDataConfirmPrompt": "ইয়াৰ দ্বাৰা সকলো সংৰক্ষিত ৰুটিন, ৰেকৰ্ডিং আৰু ছেটিং মচা হ'ব। নিশ্চিত?",
+      "clearDataConfirmLabel": "হয়, সকলো মচক",
+      "voicePreferenceLabel": "ৰেকৰ্ড কৰা পৰিয়ালৰ কণ্ঠস্বৰ চলাওক",
+      "cloudConsentLabel": "বক্তৃতা ট্ৰান্সক্ৰিপচন সেৱালৈ পঠোৱাৰ অনুমতি দিয়ক"
+    },
+    "errors": {
+      "duplicateChoice": "দুয়োটা বিকল্প বেলেগ হ'ব লাগিব।",
+      "invalidTarget": "লক্ষ্য দুটা বিকল্পৰ এটাৰ সৈতে মিলিব লাগিব।",
+      "missingPrompt": "অনুগ্ৰহ কৰি এই ৰাউণ্ডৰ বাবে এটা প্ৰশ্ন যোগ কৰক।",
+      "missingChoices": "অনুগ্ৰহ কৰি দুয়োটা বিকল্প পূৰণ কৰক।"
+    }
+  },
+  "commands": {
+    "PLAY": ["খেলক", "হয়", "আৰম্ভ কৰক"],
+    "LATER": ["পিছত", "এতিয়া নহয়"],
+    "DISMISS": ["আজি নহয়", "নালাগে"],
+    "HINT": ["সংকেত", "সহায়", "সহায় কৰক"],
+    "REPEAT": ["আকৌ", "আকৌ কওক", "পুনৰাবৃত্তি"],
+    "SHOW": ["দেখুৱাওক", "দেখাওক"],
+    "SKIP": ["এৰক", "পৰৱৰ্তী"],
+    "PAUSE": ["বিৰতি", "ৰওক"],
+    "RESUME": ["চলক", "আগবাঢ়ক"],
+    "END": ["শেষ কৰক", "বন্ধ কৰক", "হৈ গ'ল"],
+    "CONTINUE": ["আগবাঢ়ক", "চলক", "হয়"],
+    "ACCEPT_HINTS": ["হয়", "সংকেতেৰে আৰম্ভ কৰক"],
+    "DECLINE_HINTS": ["নহয়", "নালাগে"],
+    "FINISH_SPEAKING": ["কোৱা শেষ", "হৈ গ'ল"]
+  },
+  "routines": [
+    {
+      "id": "routine-gardening-as",
+      "title": "বাৰাণ্ডাৰ গছত পানী দিয়া",
+      "locale": "as",
+      "rounds": [
+        {
+          "id": "round-gardening-water-as",
+          "prompt": "গছত পানী দিবলৈ কোনটো ব্যৱহাৰ কৰিব?",
+          "choices": [
+            {
+              "id": "choice-watering-can-as",
+              "label": "সৰু পানীচুৰি",
+              "aliases": [
+                "পানীচুৰি",
+                "সৰু পানীচুৰি",
+                "চুৰি"
+              ],
+              "image": "assets/images/watering-can.svg"
+            },
+            {
+              "id": "choice-trowel-as",
+              "label": "সৰু কোদাল",
+              "aliases": [
+                "কোদাল",
+                "সৰু কোদাল"
+              ],
+              "image": "assets/images/trowel.svg"
+            }
+          ],
+          "targetId": "choice-watering-can-as",
+          "hint": "যিটোত পানী ভৰোৱা যায় আৰু টোঁট আছে — পাত্ৰৰ বাবে নিখুঁত।"
+        },
+        {
+          "id": "round-gardening-gloves-as",
+          "prompt": "বাগান কৰাৰ সময়ত হাত বাচাবলৈ কোনটো পিন্ধিব?",
+          "choices": [
+            {
+              "id": "choice-garden-gloves-as",
+              "label": "বাগানৰ হাতমোজা",
+              "aliases": [
+                "হাতমোজা",
+                "বাগানৰ হাতমোজা"
+              ],
+              "image": "assets/images/garden-gloves.svg"
+            },
+            {
+              "id": "choice-sun-hat-as",
+              "label": "ৰ'দৰ টুপি",
+              "aliases": [
+                "টুপি",
+                "ৰ'দৰ টুপি"
+              ],
+              "image": "assets/images/sun-hat.svg"
+            }
+          ],
+          "targetId": "choice-garden-gloves-as",
+          "hint": "ই হাতত পিন্ধা যায় আৰু মাটি লাগিবলৈ নিদিয়ে।"
+        }
+      ]
+    },
+    {
+      "id": "routine-table-as",
+      "title": "দুপৰীয়াৰ ভোজনৰ বাবে টেবুল সজোৱা",
+      "locale": "as",
+      "rounds": [
+        {
+          "id": "round-table-drink-as",
+          "prompt": "কাৰোবাক পানী খুৱাবলৈ কোনটো ৰাখিব?",
+          "choices": [
+            {
+              "id": "choice-glass-as",
+              "label": "গিলাচ",
+              "aliases": [
+                "গিলাচ",
+                "পানীৰ গিলাচ",
+                "কাপ"
+              ],
+              "image": "assets/images/glass.svg"
+            },
+            {
+              "id": "choice-plate-as",
+              "label": "থালি",
+              "aliases": [
+                "থালি",
+                "খোৱাৰ থালি"
+              ],
+              "image": "assets/images/plate.svg"
+            }
+          ],
+          "targetId": "choice-glass-as",
+          "hint": "ইয়াত পানী বা ৰস ভৰোৱা যায়।"
+        },
+        {
+          "id": "round-table-cutlery-as",
+          "prompt": "এবাটি ডাইলৰ বাবে কোনটো ব্যৱহাৰ কৰিব?",
+          "choices": [
+            {
+              "id": "choice-spoon-as",
+              "label": "চামুচ",
+              "aliases": [
+                "চামুচ",
+                "খোৱা চামুচ"
+              ],
+              "image": "assets/images/spoon.svg"
+            },
+            {
+              "id": "choice-fork-as",
+              "label": "কাঁটাচামুচ",
+              "aliases": [
+                "কাঁটাচামুচ",
+                "কাঁটা"
+              ],
+              "image": "assets/images/fork.svg"
+            }
+          ],
+          "targetId": "choice-spoon-as",
+          "hint": "ই তৰল খাদ্য তুলি লয় — ডাইলৰ বাবে নিখুঁত।"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="Maracas">
+  <g stroke-width="3">
+    <g transform="rotate(-22 38 60)"><rect x="32" y="52" width="12" height="54" rx="5" fill="#ce9c64" stroke="#795437"/><ellipse cx="38" cy="39" rx="21" ry="30" fill="#c76043" stroke="#74412f"/><path d="M19 34q18 13 38 0m-37 12q18 12 36 0" fill="none" stroke="#ffe19c" stroke-width="5"/></g>
+    <g transform="rotate(24 78 67)"><rect x="72" y="58" width="12" height="53" rx="5" fill="#ce9c64" stroke="#795437"/><ellipse cx="78" cy="45" rx="20" ry="29" fill="#549786" stroke="#355f52"/><path d="M60 39q18 12 36 0m-35 12q17 11 34 0" fill="none" stroke="#ffe19c" stroke-width="5"/></g>
+  </g>
+</svg>

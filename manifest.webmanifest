@@ -1,0 +1,18 @@
+{
+  "name": "Familiar Play",
+  "short_name": "Familiar Play",
+  "description": "Voice-first, dementia-friendly daily activity and family connection companion.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f2ea",
+  "theme_color": "#246148",
+  "icons": [
+    {
+      "src": "content/assets/images/watering-can.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="Easel">
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <path d="m55 13-27 95m39-95 27 95M61 30v71" fill="none" stroke="#895e38" stroke-width="7"/>
+    <rect x="25" y="30" width="72" height="48" rx="2" fill="#fff3ce" stroke="#996a43" stroke-width="3"/>
+    <path d="m29 71 21-23 15 17 10-12 18 18z" fill="#759687"/><circle cx="78" cy="42" r="6" fill="#e7b45b"/>
+    <path d="M20 81h82" stroke="#b47943" stroke-width="8"/>
+  </g>
+</svg>

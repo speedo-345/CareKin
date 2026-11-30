@@ -1,0 +1,185 @@
+{
+  "locale": "en",
+  "reviewed": {"text":true,"recordedVoice":false,"liveRecognition":false,"reviewer":null,"note":"English demo copy. Physical-device voice checks and caregiver review are pending."},
+  "strings": {
+    "play": "Play", "later": "Later", "finish": "Finish",
+    "clarify": "I didn’t catch that. Try again or touch a picture.",
+    "hint": "Hint", "repeat": "Say that again", "show": "Show me",
+    "skip": "Skip", "pause": "Pause", "resume": "Continue",
+    "listening": "Listening…", "speaking": "Playing audio…",
+    "paused": "Paused", "unavailable": "Audio unavailable",
+    "finishSpeaking": "Finish speaking",
+    "missedInvitation": "You have an invitation waiting.",
+    "offerHints": "Would you like to start with a hint next time?",
+    "acceptHints": "Yes, start with a hint", "declineHints": "No thanks",
+    "summaryHeading": "Well done!", "roundsAttempted": "Rounds played",
+    "hintsRequested": "Hints used", "finished": "Finished", "stopped": "Stopped early",
+    "playAgain": "Play again", "allDone": "All done",
+    "disclaimer": "This game is for enjoyment. It does not measure health or ability."
+  },
+  "commands": {
+    "PLAY_FAMILY": ["who's this", "who is this", "play who's this", "family photos"],
+    "PLAY_VOICE": ["whose voice", "play whose voice", "family voices"],
+    "PLAY_TASK": ["find it or do it", "play find it or do it"],
+    "PLAY": ["play", "yes please"], "LATER": ["later"], "DISMISS": ["dismiss today"],
+    "HINT": ["hint", "give me a hint"], "SHOW": ["show me", "show the answer"],
+    "REPEAT": ["repeat", "say it again"], "SKIP": ["skip"], "PAUSE": ["pause"],
+    "RESUME": ["resume"], "END": ["finish", "stop"], "CONTINUE": ["continue"],
+    "ACCEPT_HINTS": ["yes please", "yes"], "DECLINE_HINTS": ["no thank you", "no"],
+    "FINISH_SPEAKING": ["finished speaking"]
+  },
+  "routines": [
+    {
+      "id": "routine-gardening-en",
+      "title": "Water the balcony plant",
+      "locale": "en",
+      "invitation": "Baba, shall we play the plant game?",
+      "rounds": [
+        {
+          "id": "round-gardening-water-en",
+          "prompt": "Which would you use to water the plant?",
+          "choices": [
+            {"id": "choice-watering-can", "label": "Watering can", "aliases": ["the little watering can", "the can", "watering can", "can"], "image": "assets/images/watering-can.svg"},
+            {"id": "choice-basket", "label": "Basket", "aliases": ["basket", "the basket", "my basket"], "image": "assets/images/basket.svg"}
+          ],
+          "targetId": "choice-watering-can",
+          "hint": "Look for the one with a spout — it helps the water reach the roots."
+        },
+        {
+          "id": "round-gardening-gloves-en",
+          "prompt": "Which would you put on to protect your hands while gardening?",
+          "choices": [
+            {"id": "choice-garden-gloves", "label": "Garden gloves", "aliases": ["gloves", "garden gloves", "the gloves", "gardening gloves"], "image": "assets/images/garden-gloves.svg"},
+            {"id": "choice-sun-hat", "label": "Sun hat", "aliases": ["hat", "sun hat", "the hat", "the sun hat"], "image": "assets/images/sun-hat.svg"}
+          ],
+          "targetId": "choice-garden-gloves",
+          "hint": "It goes over your hands and keeps the soil off your skin."
+        },
+        {
+          "id": "round-gardening-seeds-en",
+          "prompt": "Which would you use to put new seeds in the soil?",
+          "choices": [
+            {"id": "choice-trowel-seeds", "label": "Small trowel", "aliases": ["trowel", "the trowel", "small trowel", "digger"], "image": "assets/images/trowel.svg"},
+            {"id": "choice-spray-bottle", "label": "Spray bottle", "aliases": ["spray bottle", "the spray bottle", "spray", "mister"], "image": "assets/images/spray-bottle.svg"}
+          ],
+          "targetId": "choice-trowel-seeds",
+          "hint": "It scoops a little hole in the soil — just right for planting."
+        }
+      ]
+    },
+    {
+      "id": "routine-table-en",
+      "title": "Set the table for lunch",
+      "locale": "en",
+      "invitation": "Shall we set the table together?",
+      "rounds": [
+        {
+          "id": "round-table-drink-en",
+          "prompt": "What would you set out for a drink of water?",
+          "choices": [
+            {"id": "choice-glass", "label": "Glass", "aliases": ["the glass", "water glass", "cup", "drinking glass"], "image": "assets/images/glass.svg"},
+            {"id": "choice-plate", "label": "Plate", "aliases": ["the plate", "dinner plate", "dish"], "image": "assets/images/plate.svg"}
+          ],
+          "targetId": "choice-glass",
+          "hint": "Look for the one that holds a drink — you fill it with water or juice."
+        },
+        {
+          "id": "round-table-cutlery-en",
+          "prompt": "Which would you use for a bowl of dal?",
+          "choices": [
+            {"id": "choice-spoon", "label": "Spoon", "aliases": ["the spoon", "soup spoon", "spoon"], "image": "assets/images/spoon.svg"},
+            {"id": "choice-fork", "label": "Fork", "aliases": ["the fork", "dinner fork", "fork"], "image": "assets/images/fork.svg"}
+          ],
+          "targetId": "choice-spoon",
+          "hint": "Look for the little bowl on the end of the handle — it scoops up liquid."
+        },
+        {
+          "id": "round-table-napkin-en",
+          "prompt": "Which would you put beside the plate to wipe your hands?",
+          "choices": [
+            {"id": "choice-napkin", "label": "Napkin", "aliases": ["napkin", "the napkin", "serviette", "cloth"], "image": "assets/images/napkin.svg"},
+            {"id": "choice-coaster", "label": "Coaster", "aliases": ["coaster", "the coaster", "mat", "drinks mat"], "image": "assets/images/coaster.svg"}
+          ],
+          "targetId": "choice-napkin",
+          "hint": "You fold it and lay it flat — it is soft and good for dabbing your fingers."
+        }
+      ]
+    },
+    {
+      "id": "routine-music-en",
+      "title": "Play some music",
+      "locale": "en",
+      "invitation": "Shall we choose some instruments for a song?",
+      "rounds": [
+        {
+          "id": "round-music-strum-en",
+          "prompt": "Which instrument would you strum with your fingers?",
+          "choices": [
+            {"id":"choice-strum-drum","label":"Drum","aliases":["the drum","a drum"],"image":"assets/images/drum.svg"},
+            {"id":"choice-strum-guitar","label":"Guitar","aliases":["the guitar","a guitar","the one with strings"],"image":"assets/images/guitar.svg"}
+          ],
+          "targetId": "choice-strum-guitar",
+          "hint": "Look for the long neck with strings running down it."
+        },
+        {
+          "id": "round-music-shake-en",
+          "prompt": "Which would you shake to make a rattling sound?",
+          "choices": [
+            {"id":"choice-shake-maracas","label":"Maracas","aliases":["the maracas","shakers","the shakers","rattles"],"image":"assets/images/maracas.svg"},
+            {"id":"choice-shake-guitar","label":"Guitar","aliases":["the guitar","a guitar"],"image":"assets/images/guitar.svg"}
+          ],
+          "targetId": "choice-shake-maracas",
+          "hint": "Look for the pair with handles. Hold one in each hand."
+        },
+        {
+          "id": "round-music-beat-en",
+          "prompt": "Which would you tap with drumsticks to keep the beat?",
+          "choices": [
+            {"id":"choice-beat-maracas","label":"Maracas","aliases":["the maracas","shakers","rattles"],"image":"assets/images/maracas.svg"},
+            {"id":"choice-beat-drum","label":"Drum","aliases":["the drum","a drum","the round drum"],"image":"assets/images/drum.svg"}
+          ],
+          "targetId": "choice-beat-drum",
+          "hint": "Look for the wide, round top where the sticks can land."
+        }
+      ]
+    },
+    {
+      "id": "routine-painting-en",
+      "title": "Paint a picture",
+      "locale": "en",
+      "invitation": "Shall we pick out a few things for painting?",
+      "rounds": [
+        {
+          "id": "round-paint-stroke-en",
+          "prompt": "Which would you dip in paint to make a soft stroke?",
+          "choices": [
+            {"id":"choice-stroke-brush","label":"Paintbrush","aliases":["the paintbrush","paint brush","brush","the brush"],"image":"assets/images/paintbrush.svg"},
+            {"id":"choice-stroke-easel","label":"Easel","aliases":["the easel","the stand"],"image":"assets/images/easel.svg"}
+          ],
+          "targetId": "choice-stroke-brush",
+          "hint": "Look for the slim handle with soft bristles at one end."
+        },
+        {
+          "id": "round-paint-mix-en",
+          "prompt": "Where would you mix a little yellow paint with blue?",
+          "choices": [
+            {"id":"choice-mix-easel","label":"Easel","aliases":["the easel","the stand"],"image":"assets/images/easel.svg"},
+            {"id":"choice-mix-palette","label":"Palette","aliases":["the palette","paint palette","the mixing board"],"image":"assets/images/palette.svg"}
+          ],
+          "targetId": "choice-mix-palette",
+          "hint": "Look for the flat board with little dabs of colour on it."
+        },
+        {
+          "id": "round-paint-stand-en",
+          "prompt": "Which would hold your picture upright while you paint?",
+          "choices": [
+            {"id":"choice-stand-easel","label":"Easel","aliases":["the easel","the stand","the wooden stand"],"image":"assets/images/easel.svg"},
+            {"id":"choice-stand-brush","label":"Paintbrush","aliases":["the paintbrush","paint brush","brush"],"image":"assets/images/paintbrush.svg"}
+          ],
+          "targetId": "choice-stand-easel",
+          "hint": "Look for the wooden legs and the ledge that supports the picture."
+        }
+      ]
+    }
+  ]
+}

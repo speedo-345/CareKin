@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Familiar Play — UI Preview</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <style>
+    .fp-preview-bar {
+      background: var(--fp-bg-soft);
+      border-bottom: 2px solid var(--fp-border);
+      padding: 12px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .fp-preview-bar-title {
+      margin: 0;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--fp-text-muted);
+    }
+    .fp-preview-presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .fp-preview-chip {
+      padding: 8px 12px;
+      min-height: 40px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      border-radius: var(--fp-radius-sm);
+      border: 1.5px solid var(--fp-border-strong);
+      background: var(--fp-surface);
+      color: var(--fp-text);
+      cursor: pointer;
+    }
+    .fp-preview-chip[aria-pressed="true"] {
+      background: var(--fp-primary);
+      border-color: var(--fp-primary);
+      color: var(--fp-primary-text);
+    }
+    .fp-preview-stage--360 {
+      max-width: 360px;
+      margin: 16px auto;
+      border: 3px dashed var(--fp-border-strong);
+      border-radius: var(--fp-radius-md);
+      overflow-x: auto;
+      background: var(--fp-bg);
+    }
+    .fp-preview-log-wrap {
+      max-width: 42rem;
+      margin: 0 auto 24px;
+      padding: 0 16px;
+    }
+    .fp-preview-log {
+      background: var(--fp-text);
+      color: var(--fp-bg);
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 0.875rem;
+      padding: 12px;
+      border-radius: var(--fp-radius-sm);
+      max-height: 180px;
+      overflow-y: auto;
+      margin: 0;
+    }
+  </style>
+</head>
+<body>
+  <aside class="fp-preview-bar" aria-label="UI preview controls">
+    <p class="fp-preview-bar-title">UI Preview (Mock Views Only — Dispatched actions are logged below)</p>
+    <div id="preview-presets" class="fp-preview-presets"></div>
+    <div class="fp-preview-presets">
+      <button type="button" id="preview-rerender" class="fp-preview-chip">Simulate status rerender</button>
+      <button type="button" id="preview-360" class="fp-preview-chip" aria-pressed="false">360px frame</button>
+    </div>
+  </aside>
+
+  <main id="app" tabindex="-1"></main>
+
+  <section class="fp-preview-log-wrap" aria-label="Dispatched action log">
+    <p class="fp-preview-bar-title" style="margin-bottom:6px;">Dispatched Actions</p>
+    <pre id="preview-log" class="fp-preview-log">Ready.</pre>
+  </section>
+
+  <script type="module" src="./preview.mjs"></script>
+</body>
+</html>

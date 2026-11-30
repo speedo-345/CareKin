@@ -1,0 +1,50 @@
+services:
+  familiar-play:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: familiar-play:latest
+    container_name: familiar-play
+    restart: unless-stopped
+    environment:
+      MONGODB_URI: ${MONGODB_URI:?Set MONGODB_URI for production}
+      MONGODB_DB_NAME: ${MONGODB_DB_NAME:-familiar_play}
+      HOST: "0.0.0.0"
+      PORT: "8000"
+    ports:
+      - "${PORT:-8000}:8000"
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:' + (process.env.PORT || 8000) + '/api/health').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"
+        ]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 5s
+
+  # Optional automatic HTTPS reverse proxy for production deployment:
+  #   DOMAIN=play.example.com docker compose --profile tls up -d --build
+  caddy:
+    image: caddy:2-alpine
+    profiles: ["tls"]
+    restart: unless-stopped
+    depends_on:
+      familiar-play:
+        condition: service_healthy
+    environment:
+      DOMAIN: ${DOMAIN:-localhost}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
+volumes:
+  caddy_data:
+  caddy_config:

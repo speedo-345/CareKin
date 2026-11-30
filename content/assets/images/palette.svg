@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="Paint palette">
+  <path d="M16 80C0 45 26 16 61 14c35-3 59 23 46 45-6 10-20 6-26 10-10 7 5 15-2 26-9 18-51 14-63-15z" fill="#deb585" stroke="#805b39" stroke-width="3"/>
+  <ellipse cx="63" cy="81" rx="8" ry="10" fill="#fff" stroke="#805b39" stroke-width="2"/>
+  <circle cx="30" cy="66" r="9" fill="#4e789c"/><circle cx="32" cy="42" r="9" fill="#d99737"/>
+  <circle cx="56" cy="29" r="9" fill="#bc5754"/><circle cx="84" cy="37" r="9" fill="#679768"/>
+</svg>

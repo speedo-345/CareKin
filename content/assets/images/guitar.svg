@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="Guitar">
+  <g transform="rotate(35 60 60)" stroke="#60432d" stroke-linejoin="round">
+    <path d="M53 50q-16 -5 -15 10 3 9 -8 15 -12 19 5 30 17 12 34 1 13 -8 10 -21 -2 -10 -11 -14 -8 -5 -6 -13 1 -7 -9 -8z" fill="#d9984e" stroke-width="3"/>
+    <path d="M51 57V18h10v39" fill="#93663c" stroke-width="3"/><rect x="48" y="5" width="16" height="19" rx="4" fill="#be824b" stroke-width="3"/>
+    <circle cx="56" cy="71" r="8" fill="#503829"/><path d="M46 91h20" stroke-width="4"/><path d="M54 18v73m4-73v73" stroke="#f6dfaf" stroke-width="1.2"/>
+    <path d="M44 10h5m14 0h5m-24 8h5m14 0h5" stroke-width="3"/>
+  </g>
+</svg>
