@@ -81,10 +81,10 @@ export async function start(root, {clock = () => new Date(), draw = render, pack
   const panel = root.ownerDocument?.getElementById('voice-assistant')
   const field = id => panel.querySelector('#' + id)
   let enabled = false, awake = false, dictating = false, pending, transcript = '', response = ''
-  let onlineForSession = false, retryDictation = false
+  let retryDictation = false
   const assistant = foregroundListener({
     options: () => ({ready: !disposed && !working && !document.hidden && ['idle','unavailable'].includes(model.audioState),
-      locale: speechLocale(model.locale), cloudConsent: onlineForSession || model.snapshot.settings.cloudConsent}),
+      locale: speechLocale(model.locale), cloudConsent: model.onlineSpeech || model.snapshot.settings.cloudConsent}),
     issue(message, canUseOnline) {
       retryDictation = dictating
       stopAssistant(message)
@@ -140,7 +140,7 @@ export async function start(root, {clock = () => new Date(), draw = render, pack
     paint()
   }
   function stopAssistant(message) {
-    enabled = awake = dictating = onlineForSession = false
+    enabled = awake = dictating = model.onlineSpeech = false
     pending = null
     assistant.stop()
     audio.cancel()
@@ -159,7 +159,7 @@ export async function start(root, {clock = () => new Date(), draw = render, pack
       try { localStorage.setItem('fp-wake', wake.value) } catch {}
     }
     const enable = (dictate, useOnline = false) => {
-      onlineForSession = useOnline
+      if (useOnline) model.onlineSpeech = true
       field('assistant-online-option').hidden = true
       audio.cancel()
       audio.unlock()
@@ -337,7 +337,7 @@ export async function start(root, {clock = () => new Date(), draw = render, pack
           const before = initialValue.slice(0, start)
           const after = initialValue.slice(end)
           let inserted = '', hasInserted = false, lastValue = initialValue
-          audio.dictate(view.locale, model.snapshot.settings.cloudConsent, text => {
+          audio.dictate(speechLocale(view.locale), view.data.cloudConsent, text => {
             if (!target.isConnected || target.value !== lastValue) {
               model.notice = 'Dictation paused because the text field changed.'
               audio.stopDictation()
@@ -355,27 +355,17 @@ export async function start(root, {clock = () => new Date(), draw = render, pack
           })
           break
         }
-        case 'ENABLE_SPEECH': {
-          await db.setPreference('cloudConsent', true)
-          await changed()
-          const nextView = makeView(model)
-          audio.listen(nextView, withVoiceCommands(model.commands || pack.commands, nextView), true, result => {
-            if (disposed || at !== generation) return
-            if (['UNKNOWN','SILENCE'].includes(result.type)) {
-              model.notice = model.strings.clarify || model.strings.round?.clarifyPrompt || 'Try again or touch a picture.'
-              paint()
-            } else queueMicrotask(() => { if (at === generation) dispatch(result) })
-          })
-          break
-        }
+        case 'ENABLE_SPEECH':
         case 'START_LISTEN':
-          audio.listen(view, withVoiceCommands(model.commands || pack.commands, view), model.snapshot.settings.cloudConsent, result => {
-            if (disposed || at !== generation) return
-            if (['UNKNOWN','SILENCE'].includes(result.type)) {
-              model.notice = model.strings.clarify || model.strings.round?.clarifyPrompt || 'Try again or touch a picture.'
-              paint()
-            } else queueMicrotask(() => { if (at === generation) dispatch(result) })
-          })
+          if (type === 'ENABLE_SPEECH') model.onlineSpeech = true
+          audio.listen({...view, locale: speechLocale(view.locale)}, withVoiceCommands(model.commands || pack.commands, view),
+            model.onlineSpeech || model.snapshot.settings.cloudConsent, result => {
+              if (disposed || at !== generation) return
+              if (['UNKNOWN','SILENCE'].includes(result.type)) {
+                model.notice = model.strings.clarify || model.strings.round?.clarifyPrompt || 'Try again or touch a picture.'
+                paint()
+              } else queueMicrotask(() => { if (at === generation) dispatch(result) })
+            })
           break
         case 'REPEAT': say(); break
         case 'OPEN_VOICES':
@@ -567,6 +557,7 @@ export async function start(root, {clock = () => new Date(), draw = render, pack
           break
         case 'SET_VOICE_PREFERENCE': case 'SET_CLOUD_CONSENT':
           audio.cancel()
+          if (type === 'SET_CLOUD_CONSENT' && !p.enabled) model.onlineSpeech = false
           await db.setPreference(type === 'SET_CLOUD_CONSENT' ? 'cloudConsent' : 'voiceEnabled', p.enabled)
           await changed()
           break

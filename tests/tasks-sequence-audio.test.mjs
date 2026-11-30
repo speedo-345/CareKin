@@ -52,7 +52,7 @@ describe('Audio unavailable fix, What Comes Next?, and Caregiver task voice remi
     assert.equal(instance.processLocally, true);
     instance.onerror({ error: 'language-not-supported' });
     assert.equal(states.at(-1), 'unavailable');
-    assert.match(issues.at(-1), /Enable browser speech/);
+    assert.match(issues.at(-1), /Use online speech for this session/);
   });
 
   test('normalizeAssignedTasks & dueTaskReminder fire at scheduled time and support snooze', () => {
@@ -176,7 +176,8 @@ describe('Audio unavailable fix, What Comes Next?, and Caregiver task voice remi
         assert.ok(latestView.actions.includes('ENABLE_SPEECH'));
         await latestDispatch({ type: 'ENABLE_SPEECH' });
         await flush();
-        assert.equal(settings.cloudConsent, true);
+        assert.equal(settings.cloudConsent, false);
+        assert.equal(latestView.data.cloudConsent, true);
         assert.equal(recognizerInstances.at(-1).processLocally, false);
         assert.equal(latestView.audioState, 'listening');
         await latestDispatch({ type: 'FINISH_SPEAKING' });

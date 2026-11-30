@@ -280,8 +280,9 @@ export function createAudioPanel(view, strings, dispatch, { showWhenIdle = false
   const statusText = stateLabels[displayAudioState] || strings.audio.idleLabel;
   const panelClasses = ['fp-audio-panel', `fp-audio-panel--${displayAudioState}`];
 
+  const offerOnlineSpeech = hasAction(view, 'ENABLE_SPEECH');
   const turnControls = [];
-  if (canStartListen && displayAudioState !== 'listening') {
+  if (canStartListen && displayAudioState !== 'listening' && !offerOnlineSpeech) {
     turnControls.push(
       createButton({
         label: strings.audio.startListenLabel,
@@ -291,10 +292,10 @@ export function createAudioPanel(view, strings, dispatch, { showWhenIdle = false
       })
     );
   }
-  if (displayAudioState === 'unavailable' && !view?.data?.cloudConsent && hasAction(view, 'ENABLE_SPEECH')) {
+  if (offerOnlineSpeech) {
     turnControls.push(
       createButton({
-        label: strings.audio.enableSpeechLabel || 'Enable browser speech',
+        label: 'Use online speech for this session',
         icon: 'mic',
         variant: 'primary',
         focusId: 'action:ENABLE_SPEECH',
@@ -337,7 +338,9 @@ export function createAudioPanel(view, strings, dispatch, { showWhenIdle = false
 
   const spokenFallbackNote =
     displayAudioState === 'unavailable'
-      ? el('p', { className: 'fp-help-text' }, strings.audio.spokenUnavailableNote)
+      ? el('p', { className: 'fp-help-text' }, offerOnlineSpeech
+          ? 'Online speech sends your audio to the browser’s speech service.'
+          : 'Speech is unavailable right now. You can still read the prompt and choose on screen.')
       : displayAudioState === 'listening'
         ? el('p', { className: 'fp-help-text' }, 'Speak clearly at your own pace, then tap Finish speaking or touch any picture.')
         : null;

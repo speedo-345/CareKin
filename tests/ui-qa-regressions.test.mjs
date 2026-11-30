@@ -194,7 +194,7 @@ describe('P0/P1 UI accessibility & keyboard regression checks', () => {
       render(rootNode, baseView, () => {});
       assert.equal(docRef.activeElement.dataset.focusId, 'action:START_LISTEN');
 
-      // Unavailable state still exposes readable fallback text + Enable browser speech
+      // Unavailable state explains the online option and exposes its recovery control
       render(rootNode, {
         ...baseView,
         audioState: 'unavailable',
@@ -202,7 +202,7 @@ describe('P0/P1 UI accessibility & keyboard regression checks', () => {
         data: { ...baseView.data, cloudConsent: false }
       }, () => {});
       const panelText = rootNode.querySelector('[data-region="audio"]').textContent;
-      assert.ok(panelText.includes('read every prompt and caption on screen'));
+      assert.ok(panelText.includes('Online speech sends your audio to the browser’s speech service.'));
       assert.ok(rootNode.querySelector('[data-focus-id="action:ENABLE_SPEECH"]'));
     } finally {
       if (prevDoc === undefined) delete globalThis.document; else globalThis.document = prevDoc;

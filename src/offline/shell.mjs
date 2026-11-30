@@ -1,6 +1,6 @@
 const base = self.registration.scope
 const prefix = 'familiar-play:' + base + ':'
-const version = prefix + '20-online-speech'
+const version = prefix + '21-voice-game'
 const paths = ['index.html','doctor.html','manifest.webmanifest','src/app.mjs','src/core/view.mjs','src/core/routine.mjs','src/core/activity-task.mjs','src/core/sequence-game.mjs','src/core/voice-game.mjs','src/core/sos.mjs',
   'src/core/locales.mjs','src/core/session.mjs','src/core/reminders.mjs','src/audio/turns.mjs','src/audio/assistant.mjs','src/data/database.mjs','src/data/clips.mjs',
   'src/ui/render.mjs','src/ui/strings.mjs','src/ui/components.mjs','src/ui/player-screens.mjs',

@@ -81,8 +81,8 @@ export function makeView(model) {
       voiceProfile: clips.length ? {id: clips[0].profileId, speakerLabel: clips[0].speakerLabel} : null,
       clipSlots: slots.map((s,i) => ({slotId:s.id, label:s.id.endsWith('/praise') ? 'Praise after a correct answer' : i ? 'Hint for round ' + i : 'Invitation message',
         caption:s.caption, hasClip:!!s.speakerLabel, hasPendingClip:s.staged})),
-      cloudConsent: settings.cloudConsent,
-      speechNeedsConsent: audioState === 'unavailable' && !settings.cloudConsent,
+      cloudConsent: Boolean(model.onlineSpeech || settings.cloudConsent),
+      speechNeedsConsent: audioState === 'unavailable' && !(model.onlineSpeech || settings.cloudConsent),
       assignedTasks: settings.assignedTasks || [],
       activeTaskReminder: model.taskOffer?.task || null,
       notice: model.notice, confirmingClear: model.confirmClear,
@@ -209,7 +209,7 @@ export function makeView(model) {
       break
   }
   if (audioState === 'listening') view.actions = [...view.actions.filter(t => t !== 'START_LISTEN'), 'FINISH_SPEAKING']
-  if (audioState === 'unavailable' && !settings.cloudConsent && view.actions.includes('START_LISTEN')) view.actions.push('ENABLE_SPEECH')
+  if (audioState === 'unavailable' && !(model.onlineSpeech || settings.cloudConsent) && view.actions.includes('START_LISTEN')) view.actions.push('ENABLE_SPEECH')
   if (['caregiver', 'voiceSetup', 'familySetup'].includes(screen)) view.actions.push('START_DICTATION', 'STOP_DICTATION')
   view.data.usingDeviceVoice = audioState === 'speaking' && !view.speakerLabel && screen !== 'caregiver'
   return view

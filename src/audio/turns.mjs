@@ -109,7 +109,7 @@ export function createAudio({host = globalThis, getFamilyVoice = () => null, onS
     const Recognizer = host.SpeechRecognition || host.webkitSpeechRecognition
     if (!Recognizer) return fail(token, 'Speech input is unavailable here. You can touch a choice.')
     const recognition = new Recognizer()
-    if (!cloudConsent && !('processLocally' in recognition)) return fail(token, 'Local speech input is unavailable. You can touch a choice or enable online speech in setup.')
+    if (!cloudConsent && !('processLocally' in recognition)) return fail(token, 'Local speech input is unavailable. Choose “Use online speech for this session” or touch a choice.')
     if ('processLocally' in recognition) recognition.processLocally = !cloudConsent
     recognition.lang = view.locale
     recognition.continuous = true
@@ -149,7 +149,7 @@ export function createAudio({host = globalThis, getFamilyVoice = () => null, onS
       if (turn !== token) return
       if (e.error === 'no-speech') { complete(); return }
       if (!cloudConsent && 'processLocally' in recognition && (e.error === 'language-not-supported' || e.error === 'service-not-allowed')) {
-        fail(token, 'On-device offline speech is not installed in this browser. Tap "Enable browser speech" below to allow browser speech recognition, or touch a choice.')
+        fail(token, 'On-device offline speech is not installed in this browser. Choose "Use online speech for this session" to retry, or touch a choice.')
         return
       }
       if (e.error === 'not-allowed') {
